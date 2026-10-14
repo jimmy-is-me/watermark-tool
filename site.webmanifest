@@ -13,8 +13,8 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#2563eb",
-  "background_color": "#f4f6fa",
+  "theme_color": "#0a0a0f",
+  "background_color": "#0a0a0f",
   "display": "standalone",
   "lang": "zh-TW",
   "start_url": "./watermark-tool.html",
