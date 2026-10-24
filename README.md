@@ -11,8 +11,8 @@
 - 即時預覽、原始／輸出檔案大小（隨格式、品質、尺寸與浮水印設定更新）
 - 預設 WebP 輸出；單張直接下載圖片，多張 ZIP 批次下載
 - 14 種字型選擇，包括 Google Fonts 繁體中文黑體、宋體、文楷、圓體
-- 桌面與手機適用的 Cyberpunk／Glitch 深色介面：霓虹色、切角面板、終端機字體、淡掃描線；桌面預覽隨捲動固定在右側
-- 標題採低頻故障效果，支援系統「減少動態效果」設定；視覺效果不會寫入輸出圖片
+- 與 [WUMETAX Favicon Toolbox](https://favicon-detector.wumetax.com/) 統一的 WUMETAX Lab 介面：深藍導覽列、亮藍主視覺、白色卡片、灰色表單與 Outfit／Noto Sans TC 字體
+- 桌面預覽隨捲動固定在右側，較矮視窗可捲動預覽面板；手機採單欄排列，支援系統「減少動態效果」設定
 - 瀏覽器、Apple 與 Android 圖標
 - 將浮水印設定儲存在目前瀏覽器的 localStorage
 
