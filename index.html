@@ -3,9 +3,40 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>批次浮水印工具</title>
-<meta name="theme-color" content="#111827">
-<meta name="description" content="免費批次圖片浮水印工具，支援繁中文字型、WebP 輸出與即時檔案大小預覽。圖片只在瀏覽器內處理。">
+<title>免費線上圖片浮水印工具｜批次加文字、Logo 與平鋪浮水印｜WUMETAX</title>
+<meta name="description" content="一次為多張照片加上繁體中文、版權文字或品牌 Logo。可調整浮水印位置、透明度、旋轉角度與平鋪間距，即時預覽並下載 JPG、PNG、WebP 或 ZIP。免註冊，圖片在瀏覽器本機處理。">
+<meta name="theme-color" content="#14202a">
+<link rel="canonical" href="https://watermark.wumetax.com/">
+<meta property="og:url" content="https://watermark.wumetax.com/">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WUMETAX Lab">
+<meta property="og:title" content="免費線上圖片浮水印工具｜批次加文字、Logo 與平鋪浮水印｜WUMETAX">
+<meta property="og:description" content="一次為多張照片加上繁體中文、版權文字或品牌 Logo。可調整浮水印位置、透明度、旋轉角度與平鋪間距，即時預覽並下載 JPG、PNG、WebP 或 ZIP。免註冊，圖片在瀏覽器本機處理。">
+<meta property="og:image" content="https://watermark.wumetax.com/android-chrome-512x512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "WUMETAX 批次圖片浮水印工具",
+  "url": "https://watermark.wumetax.com/",
+  "description": "一次為多張照片加上繁體中文、版權文字或品牌 Logo。可調整浮水印位置、透明度、旋轉角度與平鋪間距，即時預覽並下載 JPG、PNG、WebP 或 ZIP。免註冊，圖片在瀏覽器本機處理。",
+  "inLanguage": "zh-TW",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "TWD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "WUMETAX LTD.",
+    "url": "https://wumetax.com/"
+  }
+}
+</script>
 <link rel="icon" href="./favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
@@ -180,11 +211,94 @@ footer { padding: 36px 0 28px; border-top: 8px solid var(--color-primary); backg
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation: none!important; transition: none!important; } }
 
 </style>
+<style>
+:root{--color-ink:#14202a;--color-primary:#244e67;--color-primary-hover:#285974;--color-border:#14202a18;--content-default:1320px}
+html{scroll-padding:24px 0 100px}
+body{color:#14202a;background:radial-gradient(ellipse at 78% 0%,#d8e9fa,transparent 52%),radial-gradient(ellipse at 5% 50%,#daf3e9,transparent 50%),#f4f6f6;background-attachment:fixed;padding-left:86px}
+header{position:static;background:none;border:0;color:#14202a}
+.header-inner{border-bottom:1px solid var(--color-border)}
+.brand-mark{width:38px;height:38px;flex-basis:38px;border-radius:13px;background:#14202a;color:white;font-size:24px}
+.brand-copy strong{font-size:17px;color:#14202a}
+.brand-copy small,.workflow,.intro-kicker{display:none}
+.lab-badge{background:#a7e1ca;color:#14202a;border-radius:7px;font-size:10px;padding:3px 7px}
+.header-actions .text-link{color:#314959}
+.intro{background:none;color:inherit;padding:25px 0}
+.intro h1{font-size:clamp(25px,3vw,36px);font-weight:700}
+.intro p{font-size:14px;margin-top:5px;color:#465864;line-height:1.65}
+main{padding-top:0}
+
+.dock{position:fixed;left:20px;top:50%;transform:translateY(-50%);background:#14202a;border:1px solid #ffffff30;box-shadow:0 18px 38px #14202a24;border-radius:36px;padding:9px;display:flex;flex-direction:column;gap:8px;z-index:35}
+.dock a{position:relative;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;color:#fff}
+.dock a:hover,.dock a:focus-visible,.dock a.active{background:#ffffff22;color:#a7e1ca}
+.dock a.active:before{content:"";position:absolute;right:2px;background:#a7e1ca;border-radius:50%;width:5px;height:5px}
+.dock a:hover:after,.dock a:focus-visible:after{content:attr(aria-label);position:absolute;left:58px;background:#14202a;color:white;white-space:nowrap;padding:6px 12px;font-size:13px;border-radius:10px}
+.dock a:last-child{margin-top:10px;background:#ffffff12}
+
+.dock{z-index:90}
+.stats-bar{background:none;border:0;gap:14px;margin-bottom:20px;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.35fr)}
+.card,.stat-item{border:1px solid white;border-radius:22px;background:#ffffffdf;box-shadow:0 6px 22px #19334707,0 1px 3px #19334709}
+.stat-item{padding:18px 20px;gap:8px;flex-direction:column-reverse;justify-content:flex-end}
+.stat-item:last-child{background:linear-gradient(120deg,#c4e7fd,#b6e8db 75%,#ebedbc)}
+.stat-label{display:flex;gap:9px;align-items:center;margin:0;color:#3f525e;font-size:13px}
+.stat-label svg{border-radius:50%;background:#deebfa;width:30px;height:30px;padding:6px}
+.stat-item:nth-child(2) svg{background:#d9f3e7}
+.stat-item:nth-child(3) svg{background:#f7efca}
+.stat-item:nth-child(4) svg{background:#ede5fb}
+.stat-item:last-child svg{background:#ffffff99}
+.stat-value{color:#14202a;letter-spacing:-.035em;font-size:clamp(19px,2vw,29px);font-weight:600;font-variant-numeric:tabular-nums}
+.section-title{margin:0 0 18px;padding:0 0 16px;background:none;font-size:18px;font-weight:650}
+.btn,.tab-bar,.tab-btn{border-radius:999px}
+.btn-primary,.upload-zone .btn,.tab-btn.active,.pos-btn.active{background:#14202a;color:white;border-color:#14202a}
+.tab-bar{background:#eef2f5}
+.tab-btn{color:#405260}
+.tab-btn:hover:not(.active){background:#d5e4ee;color:#14202a}
+.upload-zone{padding:32px 12px;gap:9px;border:1px dashed #779bac;border-radius:18px;background:radial-gradient(ellipse at 15% 90%,#c7ecdc,transparent 60%),radial-gradient(ellipse at 95% 5%,#bbdaf7,transparent 60%),#eff7f7}
+.upload-zone .btn:hover{background:#2a5068}
+.upload-icon{display:grid;place-items:center;padding:12px;background:#ffffffaa;border-radius:50%}
+.preview-wrap,.info-chip,.pos-btn,input[type=text],select,.image-thumb,.preset-banner{border-radius:14px}
+.preview-column{top:18px}
+.preview-card{max-height:calc(100dvh - 36px)}
+.preview-wrap:has(#previewEmpty:not([style*="display: none"])){background:#f0f5f7}
+#previewEmpty{padding:18px!important}
+#previewEmpty svg{width:210px;max-width:100%;height:auto}
+.info-chip{background:#f3f7f9;border:0}
+#guide{margin-top:24px;line-height:1.85}
+#guide h2{font-size:21px;margin-bottom:14px}
+#guide h3{font-size:16px;margin:12px 0 4px}
+#guide p{font-size:14px;color:#465864}
+#guide a{color:#185677;text-decoration:underline}
+#guide .tips{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+#guide details{padding:12px 0;border-top:1px solid #14202a18}
+#guide summary{cursor:pointer;font-size:15px;font-weight:600}
+#guide h2:nth-of-type(2){margin-top:26px}
+.card:target{outline:2px solid #8bbdc8}
+@media(max-width:1100px){
+body{padding:0 0 82px}
+.dock{left:50%;top:auto;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);flex-direction:row;padding:6px;gap:4px}
+.dock a:last-child{margin:0}.dock a:hover:after,.dock a:focus-visible:after{left:50%;transform:translateX(-50%);bottom:55px}.dock a.active:before{right:auto;bottom:2px}
+.stat-item{padding:14px}.stats-bar{gap:9px}
+}
+@media(max-width:768px){
+.preview-card{max-height:none}.preview-column{top:auto}
+.stats-bar{grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}
+.stat-item{padding:12px 15px;border-radius:17px;gap:5px;border:0}
+.stat-item:last-child{grid-column:1/-1;flex-direction:row-reverse;align-items:center;justify-content:space-between}
+.stat-label svg{width:24px;height:24px;padding:4px}
+.stat-value{font-size:20px}
+.intro{padding:16px 0}.intro p{font-size:13px}
+.header-inner{min-height:62px}.brand-copy strong{font-size:15px}
+#guide .tips{grid-template-columns:1fr;gap:4px}
+.upload-zone{padding:20px 10px}
+.section-title{font-size:17px}
+input[type=text],select{font-size:16px}
+}
+@media(prefers-reduced-motion:no-preference){.stat-item{animation:rise .55s cubic-bezier(.16,1,.3,1)}@keyframes rise{from{opacity:0;transform:translateY(8px)}}}
+</style>
 </head>
 <body>
 <div class="app-wrapper">
 
-<header>
+<header id="overview">
   <div class="header-inner">
     <a href="https://wumetax.com/" class="logo" target="_blank" rel="noopener" aria-label="WUMETAX 官方網站">
       <span class="brand-mark" aria-hidden="true">W</span>
@@ -198,13 +312,12 @@ footer { padding: 36px 0 28px; border-top: 8px solid var(--color-primary); backg
     </nav>
   </div>
 </header>
+<nav class="dock" aria-label="主要導覽"><a href="#overview" aria-label="工作台"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg></a><a href="#preview" aria-label="即時預覽"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z M3 17l6-6 5 5 3-3 4 4 M15 8h1"/></svg></a><a href="#settings" aria-label="浮水印設定"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h4m4 0h10M3 17h10m4 0h4M7 4h4v4H7zM13 15h4v4h-4z"/></svg></a><a href="#output" aria-label="輸出設定"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v6h16v-6M12 3v12m-5-5 5 5 5-5"/></svg></a><a href="#guide" aria-label="使用說明"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v13H9l-6 4z M7 9h10M7 13h5"/></svg></a></nav>
 
 <section class="intro" aria-labelledby="pageTitle">
   <div class="hero-inner">
-    <div class="intro-kicker">WATERMARK · EDIT · EXPORT</div>
-    <h1 id="pageTitle">圖片浮水印，一站處理。</h1>
-    <p>為圖片加入文字或品牌 Logo，調整位置、尺寸與輸出格式，一次完成批次處理。<br>全程在瀏覽器本機操作，圖片不會上傳至伺服器。</p>
-    <ol class="workflow" aria-label="使用步驟"><li><span>上傳</span>選擇你的圖片</li><li><span>設定</span>調整浮水印效果</li><li><span>輸出</span>下載處理結果</li></ol>
+    <h1 id="pageTitle">批次圖片浮水印工具</h1>
+    <p>為照片加上文字或品牌 Logo，即時預覽、批次下載。圖片只在你的裝置處理。</p>
   </div>
 </section>
 <main>
@@ -218,16 +331,16 @@ footer { padding: 36px 0 28px; border-top: 8px solid var(--color-primary); backg
   </div>
 
   <div class="stats-bar">
-    <div class="stat-item"><span class="stat-value" id="statTotal">0</span><span class="stat-label">已載入圖片</span></div>
-    <div class="stat-item"><span class="stat-value" id="statDone">0</span><span class="stat-label">已處理完成</span></div>
-    <div class="stat-item"><span class="stat-value" id="statFormat">WEBP</span><span class="stat-label">輸出格式</span></div>
-    <div class="stat-item"><span class="stat-value" id="statWmType">文字</span><span class="stat-label">浮水印類型</span></div>
-    <div class="stat-item"><span class="stat-value" id="statCurrentSize">—</span><span class="stat-label">目前照片尺寸</span></div>
+    <div class="stat-item"><span class="stat-value" id="statTotal">0</span><span class="stat-label"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z M3 17l6-6 5 5 3-3 4 4 M15 8h1"/></svg>已載入圖片</span></div>
+    <div class="stat-item"><span class="stat-value" id="statDone">0</span><span class="stat-label"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v6h16v-6M12 3v12m-5-5 5 5 5-5"/></svg>已處理完成</span></div>
+    <div class="stat-item"><span class="stat-value" id="statFormat">WEBP</span><span class="stat-label"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>輸出格式</span></div>
+    <div class="stat-item"><span class="stat-value" id="statWmType">文字</span><span class="stat-label"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h4m4 0h10M3 17h10m4 0h4M7 4h4v4H7zM13 15h4v4h-4z"/></svg>浮水印類型</span></div>
+    <div class="stat-item"><span class="stat-value" id="statCurrentSize">—</span><span class="stat-label"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z M3 17l6-6 5 5 3-3 4 4 M15 8h1"/></svg>目前照片尺寸</span></div>
   </div>
 
   <div class="two-col">
     <div>
-      <div class="card">
+      <div id="upload" class="card">
         <div class="section-title">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
           上傳圖片
@@ -246,7 +359,7 @@ footer { padding: 36px 0 28px; border-top: 8px solid var(--color-primary); backg
         <div id="imageGrid" class="image-grid" style="display:none;"></div>
       </div>
 
-      <div class="card" style="margin-top:var(--space-6)">
+      <div id="settings" class="card" style="margin-top:var(--space-6)">
         <div class="section-title" style="justify-content:space-between">
           <span style="display:flex;align-items:center;gap:var(--space-2)">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
@@ -389,7 +502,7 @@ footer { padding: 36px 0 28px; border-top: 8px solid var(--color-primary); backg
           </div>
         </div>
 
-        <div class="card" style="margin-top:var(--space-6)">
+        <div id="output" class="card" style="margin-top:var(--space-6)">
           <div class="section-title">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 3v18"/><path d="M3 8h18"/></svg>
             尺寸調整
@@ -425,7 +538,7 @@ footer { padding: 36px 0 28px; border-top: 8px solid var(--color-primary); backg
     </div>
 
     <div class="preview-column">
-      <div class="card preview-card">
+      <div id="preview" class="card preview-card">
         <div class="section-title" style="justify-content:space-between">
           <span style="display:flex;align-items:center;gap:var(--space-2)">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -438,7 +551,11 @@ footer { padding: 36px 0 28px; border-top: 8px solid var(--color-primary); backg
         </div>
         <div class="preview-wrap">
           <div id="previewEmpty" class="empty-state" style="padding:var(--space-10)">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <svg viewBox="0 0 240 140" aria-hidden="true">
+              <g transform="rotate(-9 120 70)"><rect x="22" y="15" width="182" height="110" rx="14" fill="#a8d2c2" stroke="white" stroke-width="5"/></g>
+              <g transform="rotate(5 120 70)"><clipPath id="land"><rect x="40" y="14" width="176" height="110" rx="12"/></clipPath>
+              <g clip-path="url(#land)"><rect width="240" height="140" fill="#b9dbf7"/><circle cx="170" cy="46" r="19" fill="#fff0b7"/><path d="M20 120L98 42 190 120Z" fill="#6aa2b7"/><path d="M10 140Q150 20 230 74V140" fill="#3a796e"/><path d="M20 90Q140 72 240 137V150H20" fill="#224954"/>
+              <text x="203" y="110" font-size="12" font-weight="600" text-anchor="end" fill="white">© WUMETAX</text></g><rect x="40" y="14" width="176" height="110" rx="12" stroke="white" fill="none" stroke-width="5"/></g></svg>
             <h3>尚未載入圖片</h3>
             <p>上傳圖片後可預覽浮水印效果</p>
           </div>
@@ -472,6 +589,19 @@ footer { padding: 36px 0 28px; border-top: 8px solid var(--color-primary); backg
       </div>
     </div>
   </div>
+<section class="card" id="guide">
+<h2>如何批次為照片加上浮水印？</h2>
+<div class="tips">
+<div><h3>01　選取圖片</h3><p>將 JPG、PNG 或 WebP 拖入<a href="#upload">圖片區</a>。若同時有橫幅和直幅照片，分別點選縮圖，確認標記不會遮住主體。</p></div>
+<div><h3>02　選擇文字或 Logo</h3><p>在<a href="#settings">浮水印設定</a>輸入「© 作者名稱」，或選擇圖片浮水印並載入透明 PNG。商品照可先試右下角，作品校樣則適合降低透明度後斜向平鋪。</p></div>
+<div><h3>03　預覽並下載</h3><p>選好<a href="#output">輸出格式與尺寸</a>，檢查<a href="#preview">即時預覽</a>後按「開始批次處理」。單張直接下載，多張打包為 ZIP。變更設定後請重新處理。</p></div>
+</div>
+<h2>浮水印常見問題</h2>
+<details><summary>怎麼讓 Logo 背景保持透明？</summary><p>使用本身帶透明背景的 PNG Logo。若原圖也有透明區域，請選 PNG 或 WebP 輸出。JPG 不支援透明背景。</p></details>
+<details><summary>照片會上傳到伺服器嗎？</summary><p>照片在瀏覽器內處理。載入線上字型需要網路，ZIP 打包在本機完成。按下「儲存設定」後，設定會留在這台裝置的瀏覽器中。</p></details>
+<details><summary>如何讓整張照片重複顯示版權文字？</summary><p>選取文字浮水印，開啟平鋪，調整間距與旋轉角度，再切換不同照片確認文字密度。浮水印可標示來源，無法完全防止重製。</p></details>
+<details><summary>如何把加好浮水印的照片壓到 200 KB？</summary><p>下載後，使用 <a href="https://image-optimizer.wumetax.com/">WUMETAX 圖片壓縮工具</a>選擇每張 200 KB 上限。若未達標，可允許縮小解析度再試。</p></details>
+</section>
 </main>
 
 <footer>
@@ -551,6 +681,17 @@ footer { padding: 36px 0 28px; border-top: 8px solid var(--color-primary); backg
 
 <script>
 const PRESET_STORAGE_KEY = 'watermark-tool.preset.v1';
+const dockLinks = [...document.querySelectorAll('.dock a')];
+function markDock() {
+  const chosen = dockLinks.find(a=>a.hash===location.hash);
+  const rect = chosen && document.querySelector(chosen.hash).getBoundingClientRect();
+  const sections = dockLinks.filter(a=> (innerWidth<=768 || a.hash!=='#preview') && document.querySelector(a.hash).getBoundingClientRect().top<innerHeight*.45);
+  const target = rect && rect.top<100 && rect.bottom>100 ? chosen : sections.pop() || dockLinks[0];
+  dockLinks.forEach(a=>a.classList.toggle('active',a===target));
+}
+addEventListener('hashchange',markDock);
+addEventListener('scroll',markDock,{passive:true});
+markDock();
 const state = {
   files: [], processedBlobs: [], processing: false,
   wmImage: null, wmImageBase64: null, wmImageName: null,
@@ -1313,7 +1454,92 @@ function downloadBlob(blob, name) {
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 30000);
 }
-// Single images never load JSZip. Names/extensions belong to the encoded result.
+function createStoreZipBuffer(files) {
+        const crcTable = new Uint32Array(256);
+        for (let n = 0; n < 256; n++) {
+          let c = n;
+          for (let k = 0; k < 8; k++) {
+            c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+          }
+          crcTable[n] = c;
+        }
+        function crc32(buf) {
+          let crc = 0xFFFFFFFF;
+          for (let i = 0; i < buf.length; i++) {
+            crc = (crc >>> 8) ^ crcTable[(crc ^ buf[i]) & 0xFF];
+          }
+          return (crc ^ 0xFFFFFFFF) >>> 0;
+        }
+
+        const encoder = new TextEncoder();
+        const localParts = [];
+        const centralParts = [];
+        let offset = 0;
+
+        for (const f of files) {
+          const nameBytes = encoder.encode(f.name);
+          const dataBytes = f.data;
+          const crc = crc32(dataBytes);
+          const size = dataBytes.length;
+
+          const localHeader = new Uint8Array(30 + nameBytes.length);
+          const lv = new DataView(localHeader.buffer);
+          lv.setUint32(0, 0x04034b50, true);
+          lv.setUint16(4, 20, true);
+          lv.setUint16(6, 0x0800, true); // UTF-8 flag
+          lv.setUint16(8, 0, true); // Store
+          lv.setUint16(10, 0, true);
+          lv.setUint16(12, 33, true);
+          lv.setUint32(14, crc, true);
+          lv.setUint32(18, size, true);
+          lv.setUint32(22, size, true);
+          lv.setUint16(26, nameBytes.length, true);
+          lv.setUint16(28, 0, true);
+          localHeader.set(nameBytes, 30);
+
+          localParts.push(localHeader, dataBytes);
+
+          const centralHeader = new Uint8Array(46 + nameBytes.length);
+          const cv = new DataView(centralHeader.buffer);
+          cv.setUint32(0, 0x02014b50, true);
+          cv.setUint16(4, 20, true);
+          cv.setUint16(6, 20, true);
+          cv.setUint16(8, 0x0800, true);
+          cv.setUint16(10, 0, true);
+          cv.setUint16(12, 0, true);
+          cv.setUint16(14, 33, true);
+          cv.setUint32(16, crc, true);
+          cv.setUint32(20, size, true);
+          cv.setUint32(24, size, true);
+          cv.setUint16(28, nameBytes.length, true);
+          cv.setUint16(30, 0, true);
+          cv.setUint16(32, 0, true);
+          cv.setUint16(34, 0, true);
+          cv.setUint16(36, 0, true);
+          cv.setUint32(38, 0, true);
+          cv.setUint32(42, offset, true);
+          centralHeader.set(nameBytes, 46);
+
+          centralParts.push(centralHeader);
+          offset += localHeader.length + size;
+        }
+
+        const centralSize = centralParts.reduce((acc, p) => acc + p.length, 0);
+        const eocd = new Uint8Array(22);
+        const ev = new DataView(eocd.buffer);
+        ev.setUint32(0, 0x06054b50, true);
+        ev.setUint16(4, 0, true);
+        ev.setUint16(6, 0, true);
+        ev.setUint16(8, files.length, true);
+        ev.setUint16(10, files.length, true);
+        ev.setUint32(12, centralSize, true);
+        ev.setUint32(16, offset, true);
+        ev.setUint16(20, 0, true);
+
+        return new Blob([...localParts, ...centralParts, eocd], { type: 'application/zip' });
+      }
+
+      
 document.getElementById('btnDownloadAll').addEventListener('click', async () => {
   const results = state.processedBlobs.slice();
   if (!results.length) return;
@@ -1326,15 +1552,18 @@ document.getElementById('btnDownloadAll').addEventListener('click', async () => 
       return;
     }
     document.getElementById('downloadLabel').textContent = '打包中…';
-    const { default: JSZip } = await import('https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm');
-    const zip = new JSZip();
-    const names = new Set();
-    results.forEach(({ blob, name }) => {
-      let unique = name, suffix = 2;
-      while (names.has(unique)) unique = name.replace(/(\.[^.]+)$/, '_' + suffix++ + '$1');
-      names.add(unique); zip.file(unique, blob);
-    });
-    downloadBlob(await zip.generateAsync({ type: 'blob' }), 'watermarked_images.zip');
+    if (results.length >= 65535 || results.reduce((n,f)=>n+f.blob.size+2048,0)>=0xffffffff)
+      throw Error('已超過 ZIP 容量，請分批下載');
+    const names = new Set(), files = [];
+    for (const {blob,name} of results) {
+      const safeName = name.replace(/[\\/]/g,'_');
+      let unique = safeName, suffix = 2;
+      while (names.has(unique.normalize().toLowerCase()))
+        unique = safeName.replace(/(\.[^.]+)$/, '_' + suffix++ + '$1');
+      names.add(unique.normalize().toLowerCase());
+      files.push({name:unique,data:new Uint8Array(await blob.arrayBuffer())});
+    }
+    downloadBlob(createStoreZipBuffer(files), 'watermarked_images.zip');
     showToast('ZIP 下載已開始！');
   } catch (error) { showToast('下載失敗：' + error.message, 'error'); }
   finally { syncDownloadButton(); }

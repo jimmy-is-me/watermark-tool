@@ -13,10 +13,10 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#111827",
+  "theme_color": "#14202a",
   "background_color": "#ffffff",
   "display": "standalone",
   "lang": "zh-TW",
-  "start_url": "./watermark-tool.html",
-  "scope": "./"
+  "start_url": "/",
+  "scope": "/"
 }

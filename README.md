@@ -11,14 +11,14 @@
 - 即時預覽、原始／輸出檔案大小（隨格式、品質、尺寸與浮水印設定更新）
 - 預設 WebP 輸出；單張直接下載圖片，多張 ZIP 批次下載
 - 14 種字型選擇，包括 Google Fonts 繁體中文黑體、宋體、文楷、圓體
-- 與 [WUMETAX Favicon Toolbox](https://favicon-detector.wumetax.com/) 統一的 WUMETAX Lab 介面：深藍導覽列、亮藍主視覺、白色卡片、灰色表單與 Outfit／Noto Sans TC 字體
+- WUMETAX Lab 淺色工作台、即時統計卡片、桌面側邊與手機底部導覽
 - 桌面預覽隨捲動固定在右側，較矮視窗可捲動預覽面板；手機採單欄排列，支援系統「減少動態效果」設定
 - 瀏覽器、Apple 與 Android 圖標
 - 將浮水印設定儲存在目前瀏覽器的 localStorage
 
 ## 使用方式
 
-1. 開啟 `watermark-tool.html`，或使用 GitHub Pages 發布此儲存庫。
+1. 開啟 `index.html`，或使用 GitHub Pages 發布此儲存庫。
 2. 上傳一張或多張圖片。
 3. 在「浮水印設定」中調整文字或上傳浮水印圖片。
 4. 點擊「儲存設定」，下次在同一瀏覽器開啟工具時即可載入設定。
@@ -44,21 +44,25 @@
 
 | 檔案 | 說明 |
 | --- | --- |
-| `watermark-tool.html` | 完整的前端工具頁面 |
+| `index.html` | 完整的前端工具頁面 |
 | `logo.png` | 網站 Logo |
 | `_redirects` | 部署平台的重新導向設定 |
 | `favicon.ico`、`favicon-*.png` | 瀏覽器圖標 |
 | `apple-touch-icon.png`、`android-chrome-*.png` | 行動裝置圖標 |
-| `site.webmanifest` | 網站名稱、圖標與主題設定（支援子目錄部署） |
+| `site.webmanifest` | 網站名稱、圖標與主題設定 |
 
 ## 自訂 Logo
 
-將透明背景的 PNG 命名為 `logo.png`，放在儲存庫根目錄（與 `watermark-tool.html` 同層）。建議高度為 32–40px。
+將透明背景的 PNG 命名為 `logo.png`，放在儲存庫根目錄（與 `index.html` 同層）。建議高度為 32–40px。
 
 ## 部署
 
-這是靜態網站，不需後端服務。可直接以 GitHub Pages、Netlify、Cloudflare Pages 或任何靜態檔案主機部署。部署後請確保 `watermark-tool.html` 可作為入口頁面存取。
+這是靜態網站，不需後端服務。可直接以 GitHub Pages、Netlify、Cloudflare Pages 或任何靜態檔案主機部署。部署後請確保 `index.html` 可作為入口頁面存取。
+
+## 網址與搜尋
+
+正式入口 https://watermark.wumetax.com/ 。Cloudflare Pages 使用根目錄靜態部署，_redirects 將舊路徑永久轉回首頁。其他主機需要設定相同 301。首頁 canonical、WebApplication、Open Graph 與 sitemap.xml 指向相同網址。部署後檢查根網址 200、舊網址 301、robots.txt 與 sitemap.xml，並在 Search Console 檢查首頁。
 
 ## 開發
 
-此專案沒有建置步驟與相依套件。修改 `watermark-tool.html` 後，以現代瀏覽器直接開啟檔案測試即可。
+此專案沒有建置步驟與相依套件。修改 `index.html` 後，以現代瀏覽器直接開啟檔案測試即可。
